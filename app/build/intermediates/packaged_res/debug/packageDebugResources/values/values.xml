@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <color name="ic_launcher_background">#1A1005</color>
-    <string name="accessibility_service_description">Sif uses this service to detect button presses (START/SELECT) so it can capture the top screen and display it on the bottom screen. No window content is read.</string>
-    <string name="app_name">Sif</string>
-    <string name="notification_channel_description">Shown while Sif is actively capturing screenshots</string>
-    <string name="notification_channel_name">Capture Session</string>
-</resources>
