@@ -1,12 +1,12 @@
-package com.thorlens.input
+package com.sif.input
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.util.Log
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
-import com.thorlens.service.CaptureSessionService
-import com.thorlens.settings.UserPreferencesRepository
+import com.sif.service.CaptureSessionService
+import com.sif.settings.UserPreferencesRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

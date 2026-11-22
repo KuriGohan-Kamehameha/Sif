@@ -1,4 +1,4 @@
-package com.thorlens.capture
+package com.sif.capture
 
 import android.app.Activity
 import android.content.Context
@@ -6,7 +6,7 @@ import android.content.Intent
 import android.media.projection.MediaProjectionManager
 import android.os.Bundle
 import android.util.Log
-import com.thorlens.service.CaptureSessionService
+import com.sif.service.CaptureSessionService
 
 /**
  * Transparent activity solely for launching the MediaProjection consent dialog.

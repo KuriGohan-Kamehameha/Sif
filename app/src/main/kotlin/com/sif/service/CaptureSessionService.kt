@@ -1,4 +1,4 @@
-package com.thorlens.service
+package com.sif.service
 
 import android.app.Notification
 import android.app.PendingIntent
@@ -10,17 +10,17 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
-import com.thorlens.MainActivity
-import com.thorlens.R
-import com.thorlens.ThorLensApp
-import com.thorlens.capture.BitmapHolder
-import com.thorlens.capture.CaptureManager
-import com.thorlens.display.SecondaryDisplayManager
-import com.thorlens.input.GamepadInputMonitor
-import com.thorlens.input.TriggerCoordinator
-import com.thorlens.oled.BurnInProtection
-import com.thorlens.settings.ThorLensPreferences
-import com.thorlens.settings.UserPreferencesRepository
+import com.sif.MainActivity
+import com.sif.R
+import com.sif.SifApp
+import com.sif.capture.BitmapHolder
+import com.sif.capture.CaptureManager
+import com.sif.display.SecondaryDisplayManager
+import com.sif.input.GamepadInputMonitor
+import com.sif.input.TriggerCoordinator
+import com.sif.oled.BurnInProtection
+import com.sif.settings.SifPreferences
+import com.sif.settings.UserPreferencesRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -184,7 +184,7 @@ class CaptureSessionService : LifecycleService() {
             PendingIntent.FLAG_IMMUTABLE
         )
 
-        return NotificationCompat.Builder(this, ThorLensApp.CHANNEL_ID)
+        return NotificationCompat.Builder(this, SifApp.CHANNEL_ID)
             .setContentTitle("Sif")
             .setContentText("Capture session active")
             .setSmallIcon(R.drawable.ic_notification)
@@ -209,7 +209,7 @@ class CaptureSessionService : LifecycleService() {
     companion object {
         private const val TAG = "CaptureSession"
         private const val NOTIFICATION_ID = 1
-        private const val ACTION_STOP = "com.thorlens.STOP"
+        private const val ACTION_STOP = "com.sif.STOP"
         private const val EXTRA_RESULT_CODE = "result_code"
         private const val EXTRA_RESULT_DATA = "result_data"
 
@@ -219,8 +219,8 @@ class CaptureSessionService : LifecycleService() {
         private val _isRunning = MutableStateFlow(false)
         val isRunning: StateFlow<Boolean> = _isRunning.asStateFlow()
 
-        private val _currentAlignment = MutableStateFlow(ThorLensPreferences.Alignment.TOP)
-        val currentAlignment: StateFlow<ThorLensPreferences.Alignment> = _currentAlignment.asStateFlow()
+        private val _currentAlignment = MutableStateFlow(SifPreferences.Alignment.TOP)
+        val currentAlignment: StateFlow<SifPreferences.Alignment> = _currentAlignment.asStateFlow()
 
         val currentBurnInProtection: BurnInProtection? get() = instance?.burnInProtection
 

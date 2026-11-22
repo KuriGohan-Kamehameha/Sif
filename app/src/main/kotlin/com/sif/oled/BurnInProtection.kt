@@ -1,9 +1,9 @@
-package com.thorlens.oled
+package com.sif.oled
 
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
-import com.thorlens.capture.BitmapHolder
+import com.sif.capture.BitmapHolder
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

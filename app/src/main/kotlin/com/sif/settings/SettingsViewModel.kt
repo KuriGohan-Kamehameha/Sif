@@ -1,4 +1,4 @@
-package com.thorlens.settings
+package com.sif.settings
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
@@ -12,8 +12,8 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
 
     private val repository = UserPreferencesRepository(application)
 
-    val preferences: StateFlow<ThorLensPreferences> = repository.preferencesFlow
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), ThorLensPreferences())
+    val preferences: StateFlow<SifPreferences> = repository.preferencesFlow
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), SifPreferences())
 
     fun setTriggerButton(keycode: Int, scanCode: Int?) {
         viewModelScope.launch { repository.updateTriggerButton(keycode, scanCode) }
@@ -27,7 +27,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         viewModelScope.launch { repository.updateCaptureDelayMs(ms) }
     }
 
-    fun setAlignment(alignment: ThorLensPreferences.Alignment) {
+    fun setAlignment(alignment: SifPreferences.Alignment) {
         viewModelScope.launch { repository.updateAlignment(alignment) }
     }
 

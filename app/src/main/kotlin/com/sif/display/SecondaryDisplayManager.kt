@@ -1,4 +1,4 @@
-package com.thorlens.display
+package com.sif.display
 
 import android.content.Context
 import android.hardware.display.DisplayManager

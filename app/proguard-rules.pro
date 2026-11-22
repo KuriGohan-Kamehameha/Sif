@@ -1,3 +1,3 @@
-# ThorLens ProGuard rules
+# Sif ProGuard rules
 # Keep accessibility service
--keep class com.thorlens.input.ButtonInterceptService { *; }
+-keep class com.sif.input.ButtonInterceptService { *; }

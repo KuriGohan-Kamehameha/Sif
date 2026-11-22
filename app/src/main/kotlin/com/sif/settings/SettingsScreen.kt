@@ -1,4 +1,4 @@
-package com.thorlens.settings
+package com.sif.settings
 
 import android.content.Intent
 import android.net.Uri
@@ -48,22 +48,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.thorlens.input.GamepadInputMonitor
-import com.thorlens.capture.CapturePermissionActivity
-import com.thorlens.service.CaptureSessionService
+import com.sif.input.GamepadInputMonitor
+import com.sif.capture.CapturePermissionActivity
+import com.sif.service.CaptureSessionService
 
 @Composable
-fun SettingsScreen(viewModel: SettingsViewModel = viewModel()) {
+fun SettingsScreen(
+    onClose: (() -> Unit)? = null,
+    viewModel: SettingsViewModel = viewModel()
+) {
     val prefs by viewModel.preferences.collectAsState()
     val context = LocalContext.current
     val isRunning by CaptureSessionService.isRunning.collectAsState()
-
-    // Auto-start capture session on first composition if not running
-    LaunchedEffect(Unit) {
-        if (!CaptureSessionService.isRunning.value) {
-            CapturePermissionActivity.launch(context)
-        }
-    }
 
     Column(
         modifier = Modifier
@@ -72,18 +68,30 @@ fun SettingsScreen(viewModel: SettingsViewModel = viewModel()) {
             .verticalScroll(rememberScrollState())
             .padding(16.dp)
     ) {
-        Text(
-            text = "Sif",
-            fontSize = 24.sp,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onBackground
-        )
-        Spacer(modifier = Modifier.height(4.dp))
-        Text(
-            text = "Capture top screen, display on bottom",
-            fontSize = 14.sp,
-            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f)
-        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "Sif",
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = "Capture top screen, display on bottom",
+                    fontSize = 14.sp,
+                    color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.6f)
+                )
+            }
+            if (onClose != null) {
+                OutlinedButton(onClick = onClose) {
+                    Text("Close")
+                }
+            }
+        }
         Spacer(modifier = Modifier.height(16.dp))
 
         // Overlay permission — required for bottom screen to work while game is running
@@ -100,7 +108,7 @@ fun SettingsScreen(viewModel: SettingsViewModel = viewModel()) {
                     onClick = {
                         val intent = Intent(
                             Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                            Uri.parse("package:com.thorlens")
+                            Uri.parse("package:com.sif")
                         )
                         context.startActivity(intent)
                     },
@@ -194,7 +202,7 @@ fun SettingsScreen(viewModel: SettingsViewModel = viewModel()) {
 
         // Display Alignment
         SectionCard(title = "Display Alignment") {
-            ThorLensPreferences.Alignment.entries.forEach { alignment ->
+            SifPreferences.Alignment.entries.forEach { alignment ->
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.fillMaxWidth()

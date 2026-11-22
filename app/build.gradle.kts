@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.thorlens"
+    namespace = "com.sif"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.thorlens"
+        applicationId = "com.sif"
         minSdk = 29
         targetSdk = 35
         versionCode = 1
@@ -18,6 +18,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     buildTypes {
@@ -50,7 +51,9 @@ dependencies {
     implementation(libs.lifecycle.runtime)
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(libs.lifecycle.service)
+    implementation(libs.lifecycle.process)
     implementation(libs.datastore.preferences)
     implementation(libs.activity.compose)
     implementation(libs.core.ktx)
+    implementation("com.github.woheller69:FreeDroidWarn:V1.14")
 }

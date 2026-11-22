@@ -1,4 +1,4 @@
-package com.thorlens.capture
+package com.sif.capture
 
 import android.graphics.Bitmap
 import kotlinx.coroutines.flow.MutableStateFlow

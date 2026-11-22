@@ -1,4 +1,4 @@
-package com.thorlens.ui.theme
+package com.sif.ui.theme
 
 import android.app.Activity
 import androidx.compose.material3.MaterialTheme
@@ -23,13 +23,17 @@ private val DarkColorScheme = darkColorScheme(
 )
 
 @Composable
-fun ThorLensTheme(content: @Composable () -> Unit) {
+fun SifTheme(content: @Composable () -> Unit) {
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
-            val window = (view.context as Activity).window
-            window.statusBarColor = DarkColorScheme.background.toArgb()
-            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = false
+            // Only style the status bar when hosted in an Activity.
+            // ThorPresentation provides a non-Activity context.
+            val activity = view.context as? Activity
+            if (activity != null) {
+                activity.window.statusBarColor = DarkColorScheme.background.toArgb()
+                WindowCompat.getInsetsController(activity.window, view).isAppearanceLightStatusBars = false
+            }
         }
     }
 

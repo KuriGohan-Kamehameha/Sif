@@ -1,4 +1,4 @@
-package com.thorlens.settings
+package com.sif.settings
 
 import android.content.Context
 import androidx.datastore.core.DataStore
@@ -12,7 +12,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "thorlens_prefs")
+val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "sif_prefs")
 
 object PreferenceKeys {
     val TRIGGER_KEYCODE = intPreferencesKey("trigger_keycode")
@@ -29,7 +29,7 @@ object PreferenceKeys {
     val CONSUME_KEY_EVENT = booleanPreferencesKey("consume_key_event")
 }
 
-data class ThorLensPreferences(
+data class SifPreferences(
     val triggerKeycode: Int = 108, // KEYCODE_BUTTON_START default
     val triggerScanCode: Int? = 0x13b,
     val cooldownMs: Long = 3000L,
@@ -48,16 +48,16 @@ data class ThorLensPreferences(
 
 class UserPreferencesRepository(private val context: Context) {
 
-    val preferencesFlow: Flow<ThorLensPreferences> = context.dataStore.data.map { prefs ->
-        ThorLensPreferences(
+    val preferencesFlow: Flow<SifPreferences> = context.dataStore.data.map { prefs ->
+        SifPreferences(
             triggerKeycode = prefs[PreferenceKeys.TRIGGER_KEYCODE] ?: 108,
             triggerScanCode = prefs[PreferenceKeys.TRIGGER_SCAN_CODE] ?: 0x13b,
             cooldownMs = prefs[PreferenceKeys.COOLDOWN_MS] ?: 3000L,
             captureDelayMs = prefs[PreferenceKeys.CAPTURE_DELAY_MS] ?: 700L,
             alignment = when (prefs[PreferenceKeys.ALIGNMENT]) {
-                "center" -> ThorLensPreferences.Alignment.CENTER
-                "bottom" -> ThorLensPreferences.Alignment.BOTTOM
-                else -> ThorLensPreferences.Alignment.TOP
+                "center" -> SifPreferences.Alignment.CENTER
+                "bottom" -> SifPreferences.Alignment.BOTTOM
+                else -> SifPreferences.Alignment.TOP
             },
             pixelShiftEnabled = prefs[PreferenceKeys.PIXEL_SHIFT_ENABLED] ?: true,
             autoDimEnabled = prefs[PreferenceKeys.AUTO_DIM_ENABLED] ?: true,
@@ -88,7 +88,7 @@ class UserPreferencesRepository(private val context: Context) {
         context.dataStore.edit { it[PreferenceKeys.CAPTURE_DELAY_MS] = ms }
     }
 
-    suspend fun updateAlignment(alignment: ThorLensPreferences.Alignment) {
+    suspend fun updateAlignment(alignment: SifPreferences.Alignment) {
         context.dataStore.edit {
             it[PreferenceKeys.ALIGNMENT] = alignment.name.lowercase()
         }

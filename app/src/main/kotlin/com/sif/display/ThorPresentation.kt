@@ -1,4 +1,4 @@
-package com.thorlens.display
+package com.sif.display
 
 import android.app.Presentation
 import android.content.Context
@@ -9,7 +9,10 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.setViewTreeLifecycleOwner
+import androidx.lifecycle.setViewTreeViewModelStoreOwner
 import androidx.savedstate.SavedStateRegistry
 import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
@@ -17,18 +20,21 @@ import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 
 /**
  * Presentation subclass that hosts a ComposeView on the secondary (bottom) display.
- * Wires up the required lifecycle and saved-state owners for Compose to function.
+ * Implements LifecycleOwner, SavedStateRegistryOwner, and ViewModelStoreOwner so
+ * that Compose composables (including viewModel()) function correctly.
  */
 class ThorPresentation(
     context: Context,
     display: Display
-) : Presentation(context, display), LifecycleOwner, SavedStateRegistryOwner {
+) : Presentation(context, display), LifecycleOwner, SavedStateRegistryOwner, ViewModelStoreOwner {
 
     private val lifecycleRegistry = LifecycleRegistry(this)
     private val savedStateRegistryController = SavedStateRegistryController.create(this)
+    private val store = ViewModelStore()
 
     override val lifecycle: Lifecycle get() = lifecycleRegistry
     override val savedStateRegistry: SavedStateRegistry get() = savedStateRegistryController.savedStateRegistry
+    override val viewModelStore: ViewModelStore get() = store
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -42,6 +48,7 @@ class ThorPresentation(
         val composeView = ComposeView(context).apply {
             setViewTreeLifecycleOwner(this@ThorPresentation)
             setViewTreeSavedStateRegistryOwner(this@ThorPresentation)
+            setViewTreeViewModelStoreOwner(this@ThorPresentation)
             setContent {
                 BottomScreenContent()
             }
@@ -64,6 +71,7 @@ class ThorPresentation(
 
     override fun dismiss() {
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_DESTROY)
+        store.clear()
         super.dismiss()
     }
 }
